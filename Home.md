@@ -162,7 +162,7 @@ Refer to Handlebar documentation at:
   * now (overwrites 'now' provided by StringHelpers in the documentation above) - eg: `{{now offset='2 years' format='epoch'}}`
   * parseDate - eg: `{{date (parseDate '03/21/2021') offset='-1 days'}}`
   * trim - eg: `{{trim ' Text with whitespaces '}}`
-  * base64 - eg: `{{base64 'text to encode'}}` Or `{{base64 'text to decode' decode=true}}`
+  * base64 - eg: `{{base64 'text to encode'}}` Or `{{base64 'aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUQ==' decode=true}}`
   * urlEncode - eg: `{{urlEncode 'text to encode'}}` Or `{{urlEncode 'text to decode' decode=true}}`
   * size - eg: `{{size 'abcde'}}`
   * pickRandom - eg: `{{{pickRandom '1' '2' '3'}}}`
