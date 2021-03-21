@@ -1,6 +1,7 @@
 # Welcome to the kafka-service wiki!
 ## WHAT
-Kafka Service is a spring boot application built to simplify testing Kafka based applications. This application provides you with a configurable test producer, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details.
+Kafka Service is a spring boot application built to simplify testing Kafka based applications. This application provides you with a configurable test producer, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details. See [Response Templating](https://github.com/fauxauldrich/kafka-service/wiki/Response-Templating) for available templating options and examples.
+
 ## WHY
 Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of these applications can be used to send payloads to Kafka, they often don't provide great APIs for usability. Kafka Service was built to bridge that gap.
 
@@ -135,39 +136,6 @@ If you don't want to redeploy the application every time you need to test a new 
        }
     }
     ```
-### Response Templating
-You don't need to depend on your testing tool to parameterise your payload. Kafka Service comes with multiple inbuilt handlebars to help you with string manipulation. 
-Following example explains it better:
-
-Suppose you want to send following message to Kafka:
-```json
-{
-   "OrderCreatedAt": 1616320755763,
-   "CustomerPhoneNuber": 1234567890
-}
-```
-But you want to update these values for every message you send. You'd usually use your testing tool to generate random values and current timestamp for you. But you can also format POST body for any of the above APIs as:
-```json
-{
-  "message": "{ \"OrderCreatedAt\": {{now format='epoch'}}, \"CustomerPhoneNuber\": {{randomValue length=10 type='NUMERIC'}} }"
-}
-```
-and you don't need to create parameters in your test tool, Kafka Service will handle that for you.
-
-Refer to Handlebar documentation at:
-* [StringHelpers (Handlebars 4.2.0 API)](https://www.javadoc.io/doc/com.github.jknack/handlebars/latest/com/github/jknack/handlebars/helper/StringHelpers.html)
-* Some of the handlebars are inspired by Wiremock, such as:
-  * randomValue - eg: `{{randomValue length=33 type='ALPHANUMERIC'}}`
-  * date - eg: `{{date (parseDate '03/21/2021') offset='-1 days'}}`
-  * now (overwrites 'now' provided by StringHelpers in the documentation above) - eg: `{{now offset='2 years' format='epoch'}}`
-  * parseDate - eg: `{{date (parseDate '03/21/2021') offset='-1 days'}}`
-  * trim - eg: `{{trim ' Text with whitespaces '}}`
-  * base64 - eg: `{{base64 'text to encode'}}` Or `{{base64 'aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUQ==' decode=true}}`
-  * urlEncode - eg: `{{urlEncode 'text to encode'}}` Or `{{urlEncode 'text to decode' decode=true}}`
-  * size - eg: `{{size 'abcde'}}`
-  * pickRandom - eg: `{{{pickRandom '1' '2' '3'}}}`
-    * Learn more on how to use these in your template by referring to [Wiremock's documentation](http://wiremock.org/docs/response-templating/)
-
 
 
 
