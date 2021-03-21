@@ -41,7 +41,7 @@ Following are few examples to help you get a sense of how templating works. Note
 >   {{randomValue type='UUID'}}
 
 * **date**/**parseDate**
-  {{date (parseDate '03/21/2021') offset='-1 days'}}
+>  {{date (parseDate '03/21/2021') offset='-1 days'}}
 
 * **now** (overwrites 'now' provided by StringHelpers in the documentation above)
 >   {{now}}
