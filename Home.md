@@ -133,7 +133,25 @@ If you don't want to redeploy the application every time you need to test a new 
     }
     ```
 ### Response Templating
-You don't need to depend on your testing tool to parameterise your payload. Kafka Service comes with multiple inbuilt handlebars to help you with string manipulation. Refer to Handlebar documentation at:
+You don't need to depend on your testing tool to parameterise your payload. Kafka Service comes with multiple inbuilt handlebars to help you with string manipulation. 
+Following example explains it better:
+
+Suppose you want to send following message to Kafka:
+```json
+{
+   "OrderCreatedAt": 1616320755763,
+   "CustomerPhoneNuber": 1234567890
+}
+```
+But you want to update these values for every message you send. You'd usually use your testing tool to generate random values and current timestamp for you. But you can also format POST body for any of the above APIs as:
+```json
+{
+  "message": "{ \"OrderCreatedAt\": {{now format='epoch'}}, \"CustomerPhoneNuber\": {{randomValue length=10 type='NUMERIC'}} }"
+}
+```
+and you don't need to create parameters in your test tool, Kafka Service will handle that for you.
+
+Refer to Handlebar documentation at:
 * [StringHelpers (Handlebars 4.2.0 API)](https://www.javadoc.io/doc/com.github.jknack/handlebars/latest/com/github/jknack/handlebars/helper/StringHelpers.html)
 * Some of the handlebars are inspired by Wiremock, such as:
   * randomValue - eg: `{{randomValue length=33 type='ALPHANUMERIC'}}`
