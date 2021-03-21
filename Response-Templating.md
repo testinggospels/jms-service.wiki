@@ -3,7 +3,7 @@ Most of the fields in your payload would be random data (for the testing purpose
 
 You would still need to use your testing tools' APIs to use a seeded data source, for example if you want to use CSVs or .dat files. But if you just need a 10 digit random number, Kafka Service is all you need.
 
-Currently Kafka Service supports all of the String Helpers provided by [Handlebar.java](https://www.javadoc.io/doc/com.github.jknack/handlebars/4.0.6/com/github/jknack/handlebars/helper/StringHelpers.html#abbreviate) (though few of those helpers might not make sense in this context). There are few custom helpers provided by Wiremock which can be used with Kafka Service. 
+Currently Kafka Service supports all of the String Helpers provided by [Handlebar.java](https://www.javadoc.io/doc/com.github.jknack/handlebars/4.0.6/com/github/jknack/handlebars/helper/StringHelpers.html#capitalizeFirst) (though few of those helpers might not make sense in this context). There are few custom helpers provided by Wiremock which can be used with Kafka Service. 
 
 **Of course, pull requests are welcome in case any additional helpers are required.**
 
