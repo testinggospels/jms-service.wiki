@@ -132,3 +132,24 @@ If you don't want to redeploy the application every time you need to test a new 
        }
     }
     ```
+### Response Templating
+You don't need to depend on your testing tool to parameterise your payload. Kafka Service comes with multiple inbuilt handlebars to help you with string manipulation. Refer to Handlebar documentation at:
+* [StringHelpers (Handlebars 4.2.0 API)](https://www.javadoc.io/doc/com.github.jknack/handlebars/latest/com/github/jknack/handlebars/helper/StringHelpers.html)
+* Some of the handlebars are inspired by Wiremock, such as:
+  * randomValue - eg: `{{randomValue length=33 type='ALPHANUMERIC'}}`
+  * date - eg: `{{date (parseDate '03/21/2021') offset='-1 days'}}`
+  * now (overwrites 'now' provided by StringHelpers in the documentation above) - eg: `{{now offset='2 years' format='epoch'}}`
+  * parseDate - eg: `{{date (parseDate '03/21/2021') offset='-1 days'}}`
+  * trim - eg: `{{trim ' Text with whitespaces '}}`
+  * base64 - eg: `{{base64 'text to encode'}}` Or `{{base64 'text to decode' decode=true}}`
+  * urlEncode - eg: `{{urlEncode 'text to encode'}}` Or `{{urlEncode 'text to decode' decode=true}}`
+  * size - eg: `{{size 'abcde'}}`
+  * pickRandom - eg: `{{{pickRandom '1' '2' '3'}}}`
+    * Learn more on how to use these in your template by referring to [Wiremock's documentation](http://wiremock.org/docs/response-templating/)
+
+
+
+
+
+
+
