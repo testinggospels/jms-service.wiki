@@ -63,7 +63,7 @@ Following configurable properties can be updated as per your requirements (`src/
       }
     }
     ```
-* **/kafka/publish/secure** - Posts a simple message to a Kafka topic with following details. Use if connecting Kafka cluster requires SSL authentication. Needs properties `kafkaservice.trustore.location` and `kafkaservice.trustore.password` to be updated with relevant details before deployment.
+* **/kafka/publish/secure** - Posts a simple message to a Kafka topic with following details. Use if connecting to Kafka cluster requires SSL authentication. Needs properties `kafkaservice.trustore.location` and `kafkaservice.trustore.password` to be updated with relevant details before deployment.
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -84,7 +84,7 @@ Following configurable properties can be updated as per your requirements (`src/
       }
     }
     ```
-Kafka Service using Spring Kafka templates to send messages to any cluster. However the templates are not created at runtime on the invocation of APIs, instead they are created during application initialization. This helps with the performance, but compromises with modularity. Imagine a scenario where you want to post a message to a different cluster or update the truststore details, only solution would be to update the application.properties and redeploy the application.
+Kafka Service uses Spring Kafka templates to send messages to any cluster. However the templates are not created at runtime on the invocation of APIs, instead they are created during application initialization. This helps with the performance, but compromises with modularity. Imagine a scenario where you want to post a message to a different cluster or update the truststore details, only solution would be to update the application.properties and redeploy the application.
 
 If you don't want to redeploy the application every time you need to test a new cluster, following `"Dynamic"` APIs allow you to send a message to any cluster and any topic without updating the configs. They do so by creating a new producer every time the APIs are invoked and destroying the producer once message is sent. Please note that this might not be very scalable. But if you are testing with small TPS, go nuts.
 * **/kafka/dynamic/publish**
