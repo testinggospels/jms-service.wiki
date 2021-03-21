@@ -2,9 +2,11 @@
 ## WHAT
 Kafka Service is a spring boot application built to simplify testing Kafka based applications. This application provides you with a configurable test producer, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details.
 ## WHY
-Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of the application mentioned can be used to send payloads to Kafka, they often don't provide great APIs for usability. Kafka Service was built to bridge that gap.
+Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of these applications can be used to send payloads to Kafka, they often don't provide great APIs for usability. Kafka Service was built to bridge that gap.
 
-Using Kafka Service, you can now build your scripts the same way you'd build them if you were testing a HTTP web/microservices based applications. Your scripts will call Kafka Service APIs, which would in turn process your requests and post the messages to Kafka for you.
+Using Kafka Service, you can now build your scripts the same way you'd build them if you were testing a HTTP web/microservices based application. Your scripts will call Kafka Service APIs, which would in turn process your requests and post the messages to Kafka for you.
+
+Additionally you can use handlebars in your payload and Kafka Service will automatically generate random numbers, strings, UUIDs, timestamps, dates etc for you.
 
 **Example**:
 
