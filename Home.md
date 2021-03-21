@@ -42,7 +42,7 @@ Following configurable properties can be updated as per your requirements (`src/
 * kafkaservice.trustore.location=**~/truststore.jks**
 * kafkaservice.trustore.password=**Password@123**
 ### Endpoints
-* /kafka/publish - Posts a simple message to a Kafka topic with following details.
+* **/kafka/publish** - Posts a simple message to a Kafka topic with following details.
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -50,7 +50,7 @@ Following configurable properties can be updated as per your requirements (`src/
        "message": "string"
     }
     ```
-* /kafka/publish/with-headers - Posts a message along with additional headers
+* **/kafka/publish/with-headers** - Posts a message along with additional headers
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body:
     ```json
@@ -63,7 +63,7 @@ Following configurable properties can be updated as per your requirements (`src/
       }
     }
     ```
-* /kafka/publish/secure - Posts a simple message to a Kafka topic with following details. Use if connecting Kafka cluster requires SSL authentication. Needs properties `kafkaservice.trustore.location` and `kafkaservice.trustore.password` to be updated with relevant details before deployment.
+* **/kafka/publish/secure** - Posts a simple message to a Kafka topic with following details. Use if connecting Kafka cluster requires SSL authentication. Needs properties `kafkaservice.trustore.location` and `kafkaservice.trustore.password` to be updated with relevant details before deployment.
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -71,7 +71,7 @@ Following configurable properties can be updated as per your requirements (`src/
        "message": "string"
     }
     ```
-* /kafka/publish/secure/with-headers: Same as `/kafka/publish/secure` but accepts additional headers
+* **/kafka/publish/secure/with-headers**: Same as `/kafka/publish/secure` but accepts additional headers
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body:
     ```json
@@ -86,7 +86,7 @@ Following configurable properties can be updated as per your requirements (`src/
     ```
 Kafka Service using Spring Kafka templates to send messages to any cluster. However the templates are not created at runtime on the invocation of APIs, instead they are created during application initialization. This helps with the performance, but compromises with modularity. Imagine a scenario where you want to post a message to a different cluster or update the truststore details, only solution would be to update the application.properties and redeploy the application.
 If you don't want to redeploy the application every time you need to test a new cluster, following `"Dynamic"` APIs allow you to send a message to any cluster and any topic without updating the configs. They do so by creating a new producer every time the APIs are invoked and destroying the producer once message is sent. Please note that this might not be very scalable. But if you are testing with small TPS, go nuts.
-* /kafka/dynamic/publish
+* **/kafka/dynamic/publish**
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -95,7 +95,7 @@ If you don't want to redeploy the application every time you need to test a new 
        "message": "string"
     }
     ```
-* /kafka/dynamic/publish/with-headers
+* **/kafka/dynamic/publish/with-headers**
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -109,7 +109,7 @@ If you don't want to redeploy the application every time you need to test a new 
        }
     }
     ```
-* /kafka/dynamic/publish/secure
+* **/kafka/dynamic/publish/secure**
   * Query Parameters: topic, TRUSTSTORE_LOCATION, TRUSTSTORE_PASSWORD, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
@@ -118,7 +118,7 @@ If you don't want to redeploy the application every time you need to test a new 
        "message": "string"
     }
     ```
-* /kafka/dynamic/publish/secure/with-headers
+* **/kafka/dynamic/publish/secure/with-headers**
   * Query Parameters: topic, TRUSTSTORE_LOCATION, TRUSTSTORE_PASSWORD, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
