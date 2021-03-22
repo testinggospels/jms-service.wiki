@@ -31,8 +31,8 @@ Kafka Service application can be deployed in several ways
 * Simply run as a background service on a linux server
   * `java -jar target/kafka-service-${VERSION}.jar`
   * On windows, use utilities such as NSSM to create a service.
-* Run as a docker container using `docker-compose.yml` provided in the repository. 
-* To build docker image locally use the sample `Dockerfile` provided in the repository.(Modify `docker-compose.yml` to reflect the dir path for your truststore files)
+* Run as a docker container using `docker-compose.yml` provided in the repository. (Modify `docker-compose.yml` to reflect the dir path for your truststore files under volumes and update environment variables accordingly)
+* To build docker image locally use the sample `Dockerfile` provided in the repository.
   * Build image with : `docker build -t kafka-service:0.0.1 .`
   * Run as a container using: `docker run -d --name kafka-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs kafka-service:0.0.1`
 * A docker image also is available at docker hub. `docker pull shubhendumadhukar/kafka-service`
