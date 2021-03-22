@@ -42,8 +42,8 @@ Kafka Service application can be deployed in several ways
 ### Configuring the application
 Following configurable properties can be updated as per your requirements (`src/main/resources/application.properties`):
 * spring.kafka.bootstrap-servers=**127.0.0.1:9092**
-* kafkaservice.trustore.location=**~/truststore.jks**
-* kafkaservice.trustore.password=**Password@123**
+* kafkaservice.truststore.location=**~/truststore.jks**
+* kafkaservice.truststore.password=**Password@123**
 ### Endpoints
 * **/kafka/publish** - Posts a simple message to a Kafka topic with following details.
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
@@ -66,7 +66,7 @@ Following configurable properties can be updated as per your requirements (`src/
       }
     }
     ```
-* **/kafka/publish/secure** - Posts a simple message to a Kafka topic with following details. Use if connecting to Kafka cluster requires SSL authentication. Needs properties `kafkaservice.trustore.location` and `kafkaservice.trustore.password` to be updated with relevant details before deployment.
+* **/kafka/publish/secure** - Posts a simple message to a Kafka topic with following details. Use if connecting to Kafka cluster requires SSL authentication. Needs properties `kafkaservice.truststore.location` and `kafkaservice.truststore.password` to be updated with relevant details before deployment.
   * Query Parameters: topic, KEY(Optional), PARTITION_ID(Optional)
   * Body: 
     ```json
