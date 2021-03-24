@@ -15,15 +15,32 @@ Additionally you can use handlebars in your payload and Kafka Service will autom
 
 This posts a message "Hello World" to a Kafka topic named "Test" to a Kafka cluster hosted locally on your machine. See **HOW** section for more details about configuring the application to post messages to a remote Kafka cluster, a SSL secured Kafka cluster, with templated messages and more.
 ## HOW
-### Running the application locally
-* Begin by clone this repository
-  * `git clone https://github.com/fauxauldrich/kafka-service.git`
-* There are several ways to run Kafka Service application on your local machine. One way is to execute the `main` method in the `com.fauxauldrich.kafkaservice.KafkaServiceApplication` class from your IDE.
-* Alternatively you can use the [Spring Boot Maven plugin](https://docs.spring.io/spring-boot/docs/current/reference/html/build-tool-plugins-maven-plugin.html) like so:
+## Running the application locally
+
+**Run as a Docker container**
+Fastest way to get started is by using the image available on hub.docker.com:
+
+- Use the `docker-compose.yml` to bring up your container. (Modify `docker-compose.yml` to reflect the dir path for your truststore files under volumes and update environment variables accordingly)
+- Or alternatively, to build image locally use Dockerfile provided.
+- Build with : `docker build -t kafka-service:${VERSION} .`
+- Run as a container using: `docker run -d -env spring.kafka.bootstrap-servers=127.0.0.1:9092 -env kafkaservice.truststore.location=/home/truststore.jks -env kafkaservice.truststore.password=Password@123 --name kafka-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs kafka-service:${VERSION}`
+
+There are several other ways to run a Spring Boot application on your local machine. One way is to execute the `main` method in the `com.fauxauldrich.kafkaservice.KafkaServiceApplication` class from your IDE.
+
+Alternatively you can use the [Spring Boot Maven plugin](https://docs.spring.io/spring-boot/docs/current/reference/html/build-tool-plugins-maven-plugin.html) like so:
+
 ```shell
 mvn spring-boot:run
 ```
-* Navigate to `http://localhost:8080/swagger-ui`.
+
+You can also download the JAR file from [Releases](https://github.com/fauxauldrich/kafka-service/releases) and run it locally:
+
+- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar kafka-service-${VERSION}.jar`
+
+Or, you can build locally and run the jar file
+
+- `./mvnw clean install package -f pom.xml`
+- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar target/kafka-service-${VERSION}.jar`
 ### Deploying the application
 Kafka Service application can be deployed in several ways
 * Build the application first.
