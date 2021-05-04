@@ -1,13 +1,13 @@
-# Welcome to the kafka-service wiki!
+# Welcome to the jms-service wiki!
 ## WHAT
-Kafka Service is a spring boot application built to simplify testing Kafka based applications. This application provides you with a configurable test producer, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details. See [Response Templating](https://github.com/fauxauldrich/kafka-service/wiki/Response-Templating) for available templating options and examples.
+JMS Service is a spring boot application built to simplify testing JMS based applications. This application provides you with a configurable test producers for Kafka and RabbitMQ, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details. See [Response Templating](https://github.com/fauxauldrich/kafka-service/wiki/Response-Templating) for available templating options and examples.
 
 ## WHY
-Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of these applications can be used to send payloads to Kafka, they often don't provide great APIs for usability. Kafka Service was built to bridge that gap.
+Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of these applications can be used to send payloads to Kafka or RabbitMQ, they often don't provide great APIs for usability. JMS Service was built to bridge that gap.
 
-Using Kafka Service, you can now build your scripts the same way you'd build them if you were testing a HTTP web/microservices based application. Your scripts will call Kafka Service APIs, which would in turn process your requests and post the messages to Kafka for you.
+Using JMS Service, you can now build your scripts the same way you'd build them if you were testing a HTTP web/microservices based application. Your scripts will call JMS Service APIs, which would in turn process your requests and post the messages to Kafka/RabbitMQ for you.
 
-Additionally you can use handlebars in your payload and Kafka Service will automatically generate random numbers, strings, UUIDs, timestamps, dates etc for you.
+Additionally you can use handlebars in your payload and JMS Service will automatically generate random numbers, strings, UUIDs, timestamps, dates etc for you.
 
 **Example**:
 
@@ -42,7 +42,7 @@ Or, you can build locally and run the jar file
 - `./mvnw clean install package -f pom.xml`
 - `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar target/kafka-service-${VERSION}.jar`
 ### Deploying the application
-Kafka Service application can be deployed in several ways
+JMS Service application can be deployed in several ways
 * Build the application first.
   * `mvn clean install package`
 * Simply run as a background service on a linux server
@@ -108,7 +108,7 @@ Following configurable properties can be updated as per your requirements (`src/
       }
     }
     ```
-Kafka Service uses Spring Kafka templates to send messages to any cluster. However the templates are not created at runtime on the invocation of APIs, instead they are created during application initialization. This helps with the performance, but compromises with modularity. Imagine a scenario where you want to post a message to a different cluster or update the truststore details, only solution would be to update the application.properties and redeploy the application.
+JMS Service uses Spring Kafka templates to send messages to any cluster. However the templates are not created at runtime on the invocation of APIs, instead they are created during application initialization. This helps with the performance, but compromises with modularity. Imagine a scenario where you want to post a message to a different cluster or update the truststore details, only solution would be to update the application.properties and redeploy the application.
 
 If you don't want to redeploy the application every time you need to test a new cluster, following `"Dynamic"` APIs allow you to send a message to any cluster and any topic without updating the configs. They do so by creating a new producer every time the APIs are invoked and destroying the producer once message is sent. Please note that this might not be very scalable. But if you are testing with small TPS, go nuts.
 * **/kafka/dynamic/publish**
@@ -157,9 +157,3 @@ If you don't want to redeploy the application every time you need to test a new 
        }
     }
     ```
-
-
-
-
-
-
