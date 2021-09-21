@@ -1,6 +1,6 @@
 # Welcome to the jms-service wiki!
 ## WHAT
-JMS Service is a spring boot application built to simplify testing JMS based applications. This application provides you with a configurable test producers for Kafka and RabbitMQ, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details. See [Response Templating](https://github.com/fauxauldrich/kafka-service/wiki/Response-Templating) for available templating options and examples.
+JMS Service is a spring boot application built to simplify testing JMS based applications. This application provides you with a configurable test producers for Kafka and RabbitMQ, ability to post templated payloads (inspired by [Handlebar.java](https://github.com/jknack/handlebars.java) and [Wiremock's templating helpers](http://wiremock.org/docs/response-templating/)). See **HOW** section for more details. See [Response Templating](https://github.com/testinggospels/jms-service/wiki/Response-Templating) for available templating options and examples.
 
 ## WHY
 Most testing tools (Licensed such as Loadrunner and Cavisson Netstorm, or Open Sourced such as JMeter and Locust), are built with a primary focus on testing HTTP Based applications. Though all of these applications can be used to send payloads to Kafka or RabbitMQ, they often don't provide great APIs for usability. JMS Service was built to bridge that gap.
@@ -18,14 +18,14 @@ This posts a message "Hello World" to a Kafka topic named "Test" to a Kafka clus
 ## Running the application locally
 
 **Run as a Docker container**
-Fastest way to get started is by using the image available on [Docker Hub](https://hub.docker.com/r/shubhendumadhukar/kafka-service):
+Fastest way to get started is by using the image available on [Docker Hub](https://hub.docker.com/r/shubhendumadhukar/jms-service):
 
 - Use the `docker-compose.yml` to bring up your container. (Modify `docker-compose.yml` to reflect the dir path for your truststore files under volumes and update environment variables accordingly)
 - Or alternatively, to build image locally use Dockerfile provided.
-- Build with : `docker build -t kafka-service:${VERSION} .`
-- Run as a container using: `docker run -d -env spring.kafka.bootstrap-servers=127.0.0.1:9092 -env kafkaservice.truststore.location=/home/truststore.jks -env kafkaservice.truststore.password=Password@123 --name kafka-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs kafka-service:${VERSION}`
+- Build with : `docker build -t jms-service:${VERSION} .`
+- Run as a container using: `docker run -d -env spring.kafka.bootstrap-servers=127.0.0.1:9092 -env kafkaservice.truststore.location=/home/truststore.jks -env kafkaservice.truststore.password=Password@123 --name jms-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs jms-service:${VERSION}`
 
-There are several other ways to run a Spring Boot application on your local machine. One way is to execute the `main` method in the `com.fauxauldrich.kafkaservice.KafkaServiceApplication` class from your IDE.
+There are several other ways to run a Spring Boot application on your local machine. One way is to execute the `main` method in the `com.testinggospels.kafkaservice.JMSServiceApplication` class from your IDE.
 
 Alternatively you can use the [Spring Boot Maven plugin](https://docs.spring.io/spring-boot/docs/current/reference/html/build-tool-plugins-maven-plugin.html) like so:
 
@@ -33,26 +33,26 @@ Alternatively you can use the [Spring Boot Maven plugin](https://docs.spring.io/
 mvn spring-boot:run
 ```
 
-You can also download the JAR file from [Releases](https://github.com/fauxauldrich/kafka-service/releases) and run it locally:
+You can also download the JAR file from [Releases](https://github.com/testinggospels/jms-service/releases) and run it locally:
 
-- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar kafka-service-${VERSION}.jar`
+- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar jms-service-${VERSION}.jar`
 
 Or, you can build locally and run the jar file
 
 - `./mvnw clean install package -f pom.xml`
-- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar target/kafka-service-${VERSION}.jar`
+- `java -Dspring.kafka.bootstrap-servers=127.0.0.1:9092 -Dkafkaservice.truststore.location=/home/truststore.jks -Dkafkaservice.truststore.password=Password -jar target/jms-service-${VERSION}.jar`
 ### Deploying the application
 JMS Service application can be deployed in several ways
 * Build the application first.
   * `mvn clean install package`
 * Simply run as a background service on a linux server
-  * `java -jar target/kafka-service-${VERSION}.jar`
+  * `java -jar target/jms-service-${VERSION}.jar`
   * On windows, use utilities such as NSSM to create a service.
 * Run as a docker container using `docker-compose.yml` provided in the repository. (Modify `docker-compose.yml` to reflect the dir path for your truststore files under volumes and update environment variables accordingly)
 * To build docker image locally use the sample `Dockerfile` provided in the repository.
-  * Build image with : `docker build -t kafka-service:${VERSION} .`
-  * Run as a container using: `docker run -d -env spring.kafka.bootstrap-servers=127.0.0.1:9092 -env kafkaservice.truststore.location=/home/truststore.jks -env kafkaservice.truststore.password=Password@123 --name kafka-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs kafka-service:${VERSION}`
-* A docker image also is available at docker hub. `docker pull shubhendumadhukar/kafka-service`
+  * Build image with : `docker build -t jms-service:${VERSION} .`
+  * Run as a container using: `docker run -d -env spring.kafka.bootstrap-servers=127.0.0.1:9092 -env kafkaservice.truststore.location=/home/truststore.jks -env kafkaservice.truststore.password=Password@123 --name jms-service -p 8080:8080 -v /dir/containing/truststore.jks/files:/app/certs jms-service:${VERSION}`
+* A docker image also is available at docker hub. `docker pull shubhendumadhukar/jms-service`
 * The image can also be deployed on cloud platforms or on prem Kubernetes clusters.
 * To deploy on a Tomcat server, package the application as a war file.
   * Update the line `<packaging>jar</packaging>` in pom.xml as `<packaging>war</packaging>`
